@@ -1,16 +1,48 @@
 ---
-
+// src/pages/index.astro - Homepage
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-blue-800 to-indigo-900 text-white text-center py-20">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Luxury Awaits in Osogbo</h1>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Mofam Hotel & Apartments offers premium comfort, style, and hospitality for business and leisure.</p>
+            <a href="/book" class="inline-block bg-yellow-500 text-blue-900 font-bold text-lg px-8 py-4 rounded-lg hover:bg-yellow-400">Book Your Stay</a>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Stay With Us?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 border rounded-lg">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold mb-2">Premium Suites</h3>
+                    <p>Luxury rooms with king-sized beds, smart TVs, and modern amenities.</p>
+                </div>
+                <div class="text-center p-6 border rounded-lg">
+                    <div class="text-4xl mb-4">🏊</div>
+                    <h3 class="text-xl font-bold mb-2">Rooftop Pool</h3>
+                    <p>Exclusive rooftop swimming pool with a stunning city view.</p>
+                </div>
+                <div class="text-center p-6 border rounded-lg">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-xl font-bold mb-2">Prime Location</h3>
+                    <p>Centrally located on Ona Baba Ona Ring Road, close to key areas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-16 bg-gray-100 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-6">Ready to Experience It?</h2>
+            <p class="text-xl text-gray-700 mb-8">Contact us for special offers and availability.</p>
+            <a href="/contact" class="inline-block bg-blue-600 text-white font-bold px-8 py-4 rounded-lg hover:bg-blue-700">Get In Touch</a>
+        </div>
+    </section>
+</Layout>

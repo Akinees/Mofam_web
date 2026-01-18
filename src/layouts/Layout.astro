@@ -1,0 +1,51 @@
+---
+// src/layouts/Layout.astro - Main website frame
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mofam Hotel & Apartments | Luxury in Osogbo</title>
+    <meta name="description" content="Top-notch hotel in Osogbo with premium suites, rooftop pool, and luxury amenities.">
+</head>
+<body class="bg-gray-50">
+    <!-- HEADER -->
+    <header class="sticky top-0 bg-white shadow-md z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-blue-900">🏨 Mofam Hotel</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="/" class="font-medium hover:text-blue-600">Home</a>
+                <a href="/rooms" class="font-medium hover:text-blue-600">Rooms</a>
+                <a href="/amenities" class="font-medium hover:text-blue-600">Amenities</a>
+                <a href="/gallery" class="font-medium hover:text-blue-600">Gallery</a>
+                <a href="/contact" class="font-medium hover:text-blue-600">Contact</a>
+                <a href="/book" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700">Book Now</a>
+            </div>
+            <button class="md:hidden text-2xl">☰</button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <slot />
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-900 text-white py-12 mt-20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-2xl font-bold mb-2">Mofam Hotel & Apartments</p>
+            <p class="mb-4">Ona Baba Ona Ring Road, Osogbo, Osun State</p>
+            <p class="mb-2">📞 <a href="tel:+2347069206935" class="underline">+234 706 920 6935</a></p>
+            <p class="mb-2">✉️ <a href="mailto:info@mofamhotelandapartments.com" class="underline">info@mofamhotelandapartments.com</a></p>
+            <p class="mt-8 text-sm opacity-80">© <span id="currentYear"></span> Mofam Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

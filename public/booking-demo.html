@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mofam Hotel | Booking Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-4xl mx-auto my-10 bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Demo Header -->
+        <div class="bg-gradient-to-r from-blue-800 to-indigo-900 p-8 text-white text-center">
+            <h1 class="text-3xl font-bold"><i class="fas fa-hotel mr-3"></i>Mofam Hotel & Apartments</h1>
+            <p class="text-blue-200 mt-2">Osogbo | Premium Booking Experience Demo</p>
+            <p class="text-sm mt-4 bg-blue-900/50 inline-block px-4 py-2 rounded-full">This is a functional demo of a proposed booking upgrade.</p>
+        </div>
+
+        <div class="md:flex">
+            <!-- Left: Booking Widget -->
+            <div class="md:w-2/3 p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Check Availability & Book Securely</h2>
+                <p class="text-gray-600 mb-6">Select your dates and room to see real-time pricing.</p>
+
+                <form id="bookingDemoForm" class="space-y-6">
+                    <!-- Date Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Dates <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="relative">
+                                <input type="text" id="checkIn" placeholder="Check-in" class="w-full p-3 border rounded-lg bg-gray-50 cursor-pointer" readonly>
+                                <i class="fas fa-calendar-alt absolute right-3 top-4 text-gray-400"></i>
+                            </div>
+                            <div class="relative">
+                                <input type="text" id="checkOut" placeholder="Check-out" class="w-full p-3 border rounded-lg bg-gray-50 cursor-pointer" readonly>
+                                <i class="fas fa-calendar-alt absolute right-3 top-4 text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Room Type <span class="text-red-500">*</span></label>
+                        <div class="space-y-3" id="roomOptions">
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-blue-50 cursor-pointer room-option" data-price="35000">
+                                <div>
+                                    <div class="flex items-center">
+                                        <input type="radio" name="roomType" value="standard" class="mr-3" checked>
+                                        <div>
+                                            <p class="font-bold">Standard Suite</p>
+                                            <p class="text-sm text-gray-600">Two bedrooms, living area. Perfect for families.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-lg font-bold text-blue-800">₦<span class="room-price">35,000</span><span class="text-sm font-normal text-gray-600"> /night</span></p>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-blue-50 cursor-pointer room-option" data-price="45000">
+                                <div>
+                                    <div class="flex items-center">
+                                        <input type="radio" name="roomType" value="business" class="mr-3">
+                                        <div>
+                                            <p class="font-bold">Business Room</p>
+                                            <p class="text-sm text-gray-600">King bed, city view. Ideal for professionals.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-lg font-bold text-blue-800">₦<span class="room-price">45,000</span><span class="text-sm font-normal text-gray-600"> /night</span></p>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:bg-blue-50 cursor-pointer room-option" data-price="70000">
+                                <div>
+                                    <div class="flex items-center">
+                                        <input type="radio" name="roomType" value="executive" class="mr-3">
+                                        <div>
+                                            <p class="font-bold">Executive Suite</p>
+                                            <p class="text-sm text-gray-600">Premium luxury suite for extended stays.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-lg font-bold text-blue-800">₦<span class="room-price">70,000</span><span class="text-sm font-normal text-gray-600"> /night</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary & CTA -->
+                    <div class="pt-6 border-t">
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="text-gray-700">Selected rate for <span id="nightsCount">0</span> nights:</p>
+                            <p class="text-2xl font-bold text-green-700">₦<span id="totalPrice">0</span></p>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-6">Total includes all applicable taxes and fees.</p>
+                        <button type="button" onclick="proceedToGuestInfo()" class="w-full bg-gradient-to-r from-green-600 to-emerald-700 text-white font-bold py-4 rounded-lg text-lg hover:opacity-90 transition">
+                            <i class="fas fa-lock mr-2"></i> Proceed to Secure Guest Details
+                        </button>
+                        <p class="text-center text-sm text-gray-500 mt-4">
+                            <i class="fas fa-shield-alt mr-1"></i> This is a demo. Your data is not stored.
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Value Props -->
+            <div class="md:w-1/3 bg-blue-50 p-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Why This Upgrade?</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="text-blue-700 text-2xl mb-2"><i class="fas fa-bolt"></i></div>
+                        <h4 class="font-bold">Instant Conversion</h4>
+                        <p class="text-sm text-gray-700">Capture guests at the moment of decision with a seamless flow, reducing abandonment.</p>
+                    </div>
+                    <div>
+                        <div class="text-blue-700 text-2xl mb-2"><i class="fas fa-mobile-alt"></i></div>
+                        <h4 class="font-bold">Mobile-Optimized</h4>
+                        <p class="text-sm text-gray-700">Fully responsive design ensures a perfect experience on any phone or tablet.</p>
+                    </div>
+                    <div>
+                        <div class="text-blue-700 text-2xl mb-2"><i class="fas fa-chart-line"></i></div>
+                        <h4 class="font-bold">Increase Direct Revenue</h4>
+                        <p class="text-sm text-gray-700">Reduce dependency on third-party platforms and their high commission fees.</p>
+                    </div>
+                </div>
+                <div class="mt-10 pt-6 border-t border-blue-200">
+                    <p class="text-sm text-gray-700">
+                        <strong>Next Step in a Full Implementation:</strong> This demo connects to a secure booking API (e.g., Cloudbeds, SiteMinder) to manage real inventory and payments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Date Pickers
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        flatpickr("#checkIn", {
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            defaultDate: today,
+            onChange: function(selectedDates) {
+                if(selectedDates.length) {
+                    fp_checkOut.set('minDate', selectedDates[0]);
+                    calculateTotal();
+                }
+            }
+        });
+
+        const fp_checkOut = flatpickr("#checkOut", {
+            minDate: tomorrow,
+            dateFormat: "Y-m-d",
+            defaultDate: tomorrow,
+            onChange: calculateTotal
+        });
+
+        // Room Selection & Price Calculation
+        const roomOptions = document.querySelectorAll('.room-option');
+        let selectedRoomPrice = 35000;
+
+        roomOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                selectedRoomPrice = parseInt(this.getAttribute('data-price'));
+                calculateTotal();
+            });
+        });
+
+        function calculateTotal() {
+            const checkInEl = document.getElementById('checkIn');
+            const checkOutEl = document.getElementById('checkOut');
+
+            if (!checkInEl.value || !checkOutEl.value) {
+                document.getElementById('totalPrice').textContent = '0';
+                document.getElementById('nightsCount').textContent = '0';
+                return;
+            }
+
+            const checkIn = new Date(checkInEl.value);
+            const checkOut = new Date(checkOutEl.value);
+            const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+
+            if (nights > 0) {
+                const total = nights * selectedRoomPrice;
+                document.getElementById('nightsCount').textContent = nights;
+                document.getElementById('totalPrice').textContent = total.toLocaleString();
+            } else {
+                document.getElementById('totalPrice').textContent = '0';
+                document.getElementById('nightsCount').textContent = '0';
+            }
+        }
+
+        function proceedToGuestInfo() {
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const roomType = document.querySelector('input[name="roomType"]:checked').value;
+
+            if (!checkIn || !checkOut) {
+                alert('Please select your check-in and check-out dates.');
+                return;
+            }
+
+            alert(`DEMO SUBMISSION\n\nSelected: ${roomType.charAt(0).toUpperCase() + roomType.slice(1)} Suite\nFrom: ${checkIn} To: ${checkOut}\nTotal: ₦${document.getElementById('totalPrice').textContent}\n\nIn a full implementation, this would redirect to a secure guest info and payment form.`);
+        }
+
+        // Initial calculation
+        calculateTotal();
+    </script>
+</body>
+</html>
